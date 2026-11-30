@@ -1,0 +1,27 @@
+name: Test missing authentication fails
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Create a built app directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/dist"
+          echo "<html><body>hello</body></html>" > "$RUNNER_TEMP/dist/index.html"
+      - id: action
+        uses: .
+        continue-on-error: true
+        with:
+          app-directory: ${{ runner.temp }}/dist
+      - name: Assert action failed without api-token or OIDC
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+        run: |
+          echo "outcome: $OUTCOME"
+          if [ "$OUTCOME" != "failure" ]; then
+            echo "FAIL: expected failure without any authentication"
+            exit 1
+          fi
+          echo "PASS"
