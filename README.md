@@ -1,23 +1,184 @@
-# alwaysmeticulous/report-diffs-action
+# Meticulous Report Diffs Action
 
-Run automated Meticulous tests
+GitHub Actions for visual regression testing with [Meticulous](https://meticulous.ai). Each pull request compares screenshots of your new build against its base commit so visual regressions are caught before merge.
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/alwaysmeticulous/report-diffs-action](https://github.com/alwaysmeticulous/report-diffs-action).
+**[Full setup guide and documentation →](https://app.meticulous.ai/docs/github-actions-v2)**
 
-## Versions
+## Available Actions
 
-| Version | Tag | Upstream commit | Hardening report |
-|---------|-----|-----------------|------------------|
-| v1.72.0 | [`v1.72.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.72.0) | [`f63c949`](https://github.com/alwaysmeticulous/report-diffs-action/commit/f63c949deff5bbdbe50392f6ac074ffb5e4e953e) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.72.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.72.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.72.0/cloudflare-pages/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.72.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.72.0/upload-container/HARDENING.md) |
-| v1.76.0 | [`v1.76.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.76.0) | [`9acea1e`](https://github.com/alwaysmeticulous/report-diffs-action/commit/9acea1e748741490f63af7074fdf1a6f4ca5350e) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.76.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.76.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.76.0/cloudflare-pages/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.76.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.76.0/upload-container/HARDENING.md) |
-| v1.77.0 | [`v1.77.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.77.0) | [`739cb7b`](https://github.com/alwaysmeticulous/report-diffs-action/commit/739cb7bd62805f98f3c8749f8149ba4ecd86725d) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.77.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.77.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.77.0/cloudflare-pages/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.77.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.77.0/upload-container/HARDENING.md) |
-| v1.78.0 | [`v1.78.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.78.0) | [`b9ca268`](https://github.com/alwaysmeticulous/report-diffs-action/commit/b9ca268cbe3fbc86e54d3f3b0864b9004c4131c5) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.78.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.78.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.78.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.78.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.78.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.78.0/upload-container/HARDENING.md) |
-| v1.79.0 | [`v1.79.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.79.0) | [`b6ae300`](https://github.com/alwaysmeticulous/report-diffs-action/commit/b6ae300a49bb1d5f4ca63b9475adc42c5fc3a351) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.79.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.79.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.79.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.79.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.79.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.79.0/upload-container/HARDENING.md) |
-| v1.80.0 | [`v1.80.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.80.0) | [`bf25bd1`](https://github.com/alwaysmeticulous/report-diffs-action/commit/bf25bd1fac489b2968da571289e1594cc2a38b97) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.80.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.80.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.80.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.80.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.80.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.80.0/upload-container/HARDENING.md) |
-| v1.81.0 | [`v1.81.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.81.0) | [`76cecd4`](https://github.com/alwaysmeticulous/report-diffs-action/commit/76cecd4e18954874be6e01016efcda212491a83a) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.81.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.81.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.81.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.81.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.81.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.81.0/upload-container/HARDENING.md) |
-| v1.82.0 | [`v1.82.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.82.0) | [`89162c9`](https://github.com/alwaysmeticulous/report-diffs-action/commit/89162c9230464d3c17a03d9a2db3f794e4fa93fe) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.82.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.82.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.82.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.82.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.82.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.82.0/upload-container/HARDENING.md) |
-| v1.83.0 | [`v1.83.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.83.0) | [`673272a`](https://github.com/alwaysmeticulous/report-diffs-action/commit/673272ae79ebb67c0b9cd8ceb8464b23919e28d8) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.83.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.83.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.83.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.83.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.83.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.83.0/upload-container/HARDENING.md) |
-| v1.84.0 | [`v1.84.0`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/tree/v1.84.0) | [`c3457b8`](https://github.com/alwaysmeticulous/report-diffs-action/commit/c3457b8a30a9ca0e625820f7c73244d706496b13) | [`HARDENING.md`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.84.0/HARDENING.md), [`cloud-compute`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.84.0/cloud-compute/HARDENING.md), [`cloudflare-pages`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.84.0/cloudflare-pages/HARDENING.md), [`ensure-base`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.84.0/ensure-base/HARDENING.md), [`upload-assets`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.84.0/upload-assets/HARDENING.md), [`upload-container`](https://github.com/chainguard-actions/alwaysmeticulous-report-diffs-action/blob/v1.84.0/upload-container/HARDENING.md) |
+| Action                | Use Case                                                                                       |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| `upload-assets`       | Upload built static assets for Meticulous to host and test (recommended for SPAs/static sites) |
+| `upload-container`    | Upload a Docker image for Meticulous to host and test (recommended for SSR apps like Next.js)  |
+| `ensure-base`         | Optional first step before checkout and build: dispatches a missing base build in parallel     |
+| `report-diffs-action` | Run tests inside the GitHub Actions runner (legacy; requires a static `api-token`)             |
+
+## Quick Start
+
+1. In your Meticulous project settings (**Settings → API tokens**), enable **GitHub Actions OIDC** by adding a CI trust policy for this repository.
+2. Add a workflow using `upload-assets` (static sites) or `upload-container` (server-rendered apps).
+
+### Static Sites (`upload-assets`)
+
+```yaml
+name: Meticulous
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch:
+    inputs:
+      meticulous-commit-sha:
+        description: Commit Meticulous has asked this run to build. Defaults to the branch head.
+        required: false
+
+permissions:
+  actions: write # Dispatch a missing base build when needed
+  contents: read # Check out code and resolve the base commit
+  id-token: write # Authenticate with Meticulous via GitHub Actions OIDC
+
+env:
+  # Prefer the dispatched commit when set; otherwise the PR head. On pull_request,
+  # github.sha is GitHub's temporary merge commit rather than the PR head SHA.
+  METICULOUS_COMMIT_SHA: ${{ github.event.inputs['meticulous-commit-sha'] || (github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha) }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Optional: run before checkout/build so any missing base build runs in parallel.
+      - uses: alwaysmeticulous/report-diffs-action/ensure-base@v1
+        with:
+          ref: ${{ env.METICULOUS_COMMIT_SHA }}
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.METICULOUS_COMMIT_SHA }}
+
+      # ... install dependencies and build your app into ./dist ...
+
+      - uses: alwaysmeticulous/report-diffs-action/upload-assets@v1
+        with:
+          app-directory: ./dist
+          # Required only when multiple Meticulous projects share this repository:
+          # project: "my-org/my-project"
+```
+
+### Server-Rendered Apps (`upload-container`)
+
+Use the same workflow triggers, `permissions`, and `ensure-base` setup above, then build a Docker image and upload it. Meticulous runs the container in its own infrastructure for the test run, so no server needs to stay alive in CI.
+
+```yaml
+- uses: docker/setup-buildx-action@v3
+
+- uses: docker/build-push-action@v6
+  with:
+    context: .
+    tags: my-app:${{ env.METICULOUS_COMMIT_SHA }}
+    load: true
+    push: false
+
+- uses: alwaysmeticulous/report-diffs-action/upload-container@v1
+  with:
+    image-tag: my-app:${{ env.METICULOUS_COMMIT_SHA }}
+    # Optional: set if your container does not read the PORT env var
+    container-port: 3000
+    # Optional: extra runtime env vars passed to the container
+    container-env: |
+      NODE_ENV=production
+```
+
+Your container image must:
+
+- Be built for `linux/amd64`
+- Listen on the `PORT` environment variable (or set `container-port`)
+- Respond `2xx` to the health-check path (defaults to `GET /`; override with `container-health-check-endpoint`)
+
+## Authentication
+
+### GitHub Actions OIDC (Default)
+
+`upload-assets`, `upload-container`, and `ensure-base` authenticate automatically using GitHub Actions OIDC when your job grants `permissions: id-token: write` and your Meticulous project has a matching CI trust policy. Meticulous exchanges GitHub's OIDC JWT for a short-lived, scoped token, so no static secret needs to be stored in GitHub.
+
+- **Single-project repositories:** No extra input is needed. Meticulous infers the project from the repository claims in the GitHub OIDC token.
+- **Monorepos or custom trust policies:** Pass `project: "organization/project"` on each Meticulous step so Meticulous knows which project to authenticate against. Pass `oidc-audience` only if your trust policy configures a custom audience instead of the default `https://app.meticulous.ai`.
+
+### Static API Token (Alternative)
+
+If you prefer a static project API token, or if you are using the legacy root action (`alwaysmeticulous/report-diffs-action@v1`), pass `api-token: ${{ secrets.METICULOUS_API_TOKEN }}` or set the `METICULOUS_API_TOKEN` environment variable. When provided, an explicit API token takes precedence over OIDC.
+
+## Base Builds (`ensure-base`)
+
+Pull request comparisons require a test run on the PR's base commit. If the base commit has not been tested yet, `upload-assets` and `upload-container` dispatch this workflow on the base branch and wait for it to finish.
+
+Adding `ensure-base` as the first step lets that base build start immediately while your PR job checks out code and builds your app.
+
+- **No checkout required:** `ensure-base` resolves the base commit through the GitHub API and returns immediately after dispatching.
+- **Match `ref` to checkout:** Pass the same `ref` you pass to `actions/checkout` (such as `METICULOUS_COMMIT_SHA` above) so `ensure-base` pre-warms the exact base commit the upload step will compare against. Leave `ref` unset if checkout uses `github.sha`. If the two disagree, the upload step resolves the base for itself and ignores the mismatched run rather than comparing against the wrong commit.
+- **Pinned base builds (`meticulous-commit-sha`):** Declaring the `meticulous-commit-sha` input on `workflow_dispatch` lets Meticulous ask for a specific base commit even after the base branch has moved on, and for stacked PRs whose base commit no branch points to. Workflows without this input keep working on the base branch head.
+
+### Running `ensure-base` in a Separate Job
+
+Within the same job, `ensure-base` passes the dispatched run ID and base commit to later upload steps automatically via `METICULOUS_BASE_WORKFLOW_RUN_ID` and `METICULOUS_BASE_WORKFLOW_COMMIT_SHA`.
+
+Across separate jobs, pass both outputs explicitly so the upload job waits on that run instead of dispatching a duplicate build:
+
+```yaml
+jobs:
+  ensure-base:
+    runs-on: ubuntu-latest
+    outputs:
+      base-workflow-run-id: ${{ steps.ensure-base.outputs.base-workflow-run-id }}
+      base-commit-sha: ${{ steps.ensure-base.outputs.base-commit-sha }}
+    steps:
+      - uses: alwaysmeticulous/report-diffs-action/ensure-base@v1
+        id: ensure-base
+        with:
+          ref: ${{ env.METICULOUS_COMMIT_SHA }}
+
+  test:
+    needs: ensure-base
+    runs-on: ubuntu-latest
+    steps:
+      # ... checkout and build ...
+      - uses: alwaysmeticulous/report-diffs-action/upload-assets@v1
+        with:
+          app-directory: ./dist
+          base-workflow-run-id: ${{ needs.ensure-base.outputs.base-workflow-run-id }}
+          base-commit-sha: ${{ needs.ensure-base.outputs.base-commit-sha }}
+```
+
+Always pass `base-commit-sha` alongside `base-workflow-run-id`: the upload step verifies that the recorded run is building the base commit it resolved before waiting on it. Passing only `base-workflow-run-id` waits unchecked and emits a warning.
+
+## Configuration Reference
+
+All inputs and outputs are documented in each action's metadata file:
+
+- [`upload-assets/action.yaml`](./upload-assets/action.yaml)
+- [`upload-container/action.yml`](./upload-container/action.yml)
+- [`ensure-base/action.yml`](./ensure-base/action.yml)
+- [`action.yml`](./action.yml) (legacy)
+
+> **Note:** The legacy `cloud-compute` action (which tested a locally served app over a tunnel) has been removed and always fails with a migration message. Migrate to `upload-assets` or `upload-container` using the [setup guide](https://app.meticulous.ai/docs/github-actions-v2).
+
+## Documentation
+
+- **[Setup Guide](https://app.meticulous.ai/docs/github-actions-v2)** - Complete CI setup instructions
+- **[Troubleshooting](https://app.meticulous.ai/docs/how-to/record-and-replay-on-different-environments)** - Cross-environment issues
+- **[FAQ](https://app.meticulous.ai/docs/faq-and-troubleshooting)** - Common questions
+
+## Releases
+
+1. Create PR to merge `main` into `releases/v1` → [Create PR](https://github.com/alwaysmeticulous/report-diffs-action/compare/releases/v1...main)
+2. Merge as a **merge commit** (not squash/rebase)
+3. [Draft a new release](https://github.com/alwaysmeticulous/report-diffs-action/releases/new) with tag `v1.x.y` targeting `releases/v1`
+4. The `@v1` tag auto-updates after build completes
+
+## Support
+
+- [Documentation](https://app.meticulous.ai/docs)
+- [GitHub Issues](https://github.com/alwaysmeticulous/report-diffs-action/issues)
 
 ## Privacy
 

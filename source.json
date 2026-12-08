@@ -1,6 +1,11 @@
 {
   "owner": "alwaysmeticulous",
   "repo": "report-diffs-action",
-  "version": "",
-  "url": "https://github.com/alwaysmeticulous/report-diffs-action"
+  "version": "v1.85.0",
+  "commit_sha": "3f377f95cb087a69473ef328c90c08878f613471",
+  "url": "https://github.com/alwaysmeticulous/report-diffs-action",
+  "policy_sha": "d636be7e43ef829af6e853da6b3c7566db9f72fe",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }

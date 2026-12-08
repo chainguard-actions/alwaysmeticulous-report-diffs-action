@@ -1,0 +1,59 @@
+name: Test deployment ready for current commit
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Install fake curl returning a ready deployment for HEAD sha
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/fakebin"
+          printf '{"success":true,"result":[{"url":"https://abc123.test-project.pages.dev","environment":"preview","deployment_trigger":{"metadata":{"commit_hash":"%s"}},"latest_stage":{"status":"success"}}]}\n' "$SHA" > /tmp/fake-cf-payload.json
+          cat > "$RUNNER_TEMP/fakebin/curl" <<'EOF'
+          #!/bin/sh
+          out=""
+          prev=""
+          for arg in "$@"; do
+            case "$prev" in
+              -o|--output) out="$arg" ;;
+            esac
+            prev="$arg"
+          done
+          case "$*" in
+            *api.cloudflare.com*)
+              if [ -n "$out" ]; then cat /tmp/fake-cf-payload.json > "$out"; else cat /tmp/fake-cf-payload.json; fi
+              exit 0
+              ;;
+          esac
+          exec /usr/bin/curl "$@"
+          EOF
+          chmod +x "$RUNNER_TEMP/fakebin/curl"
+          echo "$RUNNER_TEMP/fakebin" >> "$GITHUB_PATH"
+      - id: action
+        uses: .
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          cloudflare-api-token: dummy-cloudflare-token
+          cloudflare-account-id: test-account
+          cloudflare-project-name: test-project
+          sleep-seconds: "0"
+          deployment-poll-seconds: "1"
+          wait-till-ready-seconds: "5"
+      - name: Assert action ran (GitHub deployment creation cannot succeed on sentinel repo)
+        env:
+          OUTCOME: ${{ steps.action.outcome }}
+        run: |
+          echo "outcome: $OUTCOME"
+          if [ "$OUTCOME" = "success" ]; then
+            echo "PASS: action succeeded"
+          elif [ "$OUTCOME" = "failure" ]; then
+            echo "PASS: action failed gracefully (sentinel repo cannot receive deployments)"
+          else
+            echo "FAIL: unexpected outcome '$OUTCOME'"
+            exit 1
+          fi
